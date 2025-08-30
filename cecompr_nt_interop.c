@@ -39,7 +39,7 @@ void CompressionFree(void *buf)
 
 uint32_t XPR_CompressOpen(uint32_t maxOrigSize)
 {
-	return XPR_CompressOpen_Internal(0x10000, maxOrigSize, CompressionAllocate, CompressionFree, 0);
+	return XPR_CompressOpen_Internal(0x10000, maxOrigSize, CompressionAllocate, CompressionFree, NULL);
 }
 
 uint32_t XPR_CompressEncode(uint32_t handle, void* out, uint32_t outLength, void* in, uint32_t inLength)
@@ -47,14 +47,14 @@ uint32_t XPR_CompressEncode(uint32_t handle, void* out, uint32_t outLength, void
 	return XPR_CompressEncode_Internal(handle, out, outLength, in, inLength);
 }
 
-void XPR_CompressClose(uint32_t stream)
+void XPR_CompressClose(uint32_t handle)
 {
-	XPR_DecompressClose_Internal(stream);
+	XPR_CompressClose_Internal(handle);
 }
 
 uint32_t XPR_DecompressOpen(uint32_t maxOrigSize)
 {
-	return XPR_DecompressOpen_Internal(0x10000, maxOrigSize, CompressionAllocate, CompressionFree, 0);
+	return XPR_DecompressOpen_Internal(0x10000, maxOrigSize, CompressionAllocate, CompressionFree, NULL);
 }
 
 uint32_t XPR_DecompressDecode(uint32_t handle, void* out, uint32_t outLength, void* in, uint32_t inLength)
@@ -62,7 +62,7 @@ uint32_t XPR_DecompressDecode(uint32_t handle, void* out, uint32_t outLength, vo
 	return XPR_DecompressDecode_Internal(handle, out, outLength, in, inLength);
 }
 
-void XPR_DecompressClose(uint32_t stream)
+void XPR_DecompressClose(uint32_t handle)
 {
-	XPR_DecompressClose_Internal(stream);
+	XPR_DecompressClose_Internal(handle);
 }
